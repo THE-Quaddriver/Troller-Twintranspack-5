@@ -1,0 +1,73 @@
+# Troller Autopulse Twin Transpak 5 — Rebuild & Reliability Modification Guide
+
+This guide documents the factory circuit architecture, thermal/electrical failure points, and complete reliability overhaul for the **Troller Autopulse Twin Transpak 5** (non-momentum dual-cab DC power pack, circa 1979). It accompanies the published schematics for the **Model 20** and **Model 34** in this repository.
+
+> **Safety Warning:** Mains AC (120 V) enters the chassis directly at the primary leads and transformer bobbins. Always unplug the unit before servicing, verify isolation with a multimeter before powering on, and do not operate with the chassis open unless properly isolated on a test bench.
+
+---
+
+## 1. Factory Architecture & Known Weaknesses
+
+The Twin Transpak 5 houses two independent transistorized Autopulse cabs inside a compact steel/aluminum enclosure:
+
+* **Transformers & Protection:** Twin ~11 VA (~15 V AC secondary) transformers. Each secondary uses a **GTE/Sylvania ESB60K1** glass thermal breaker wired in parallel with an overload indicator lamp directly across the bobbin tabs.
+* **Rectification:** Discrete 3 A bridge rectifiers built from **1N5400** diodes (unfiltered pulsating DC in non-momentum models).
+* **Autopulse Circuit:** Additive 60 Hz half-wave pulse injection via a carbon-composition resistor from the AC side into the control stage. *(Note: Factory builds exhibit production variance—one cab on this unit used a 220 Ω resistor while the other used a 240 Ω Red-Yellow-Brown resistor).*
+* **Factory Design Flaws:**
+  1. **Severe Heat Dissipation Limits:** Stock TO-220 pass transistors (e.g., TIP120) were clip-mounted to an internal heatsink with minimal airflow, frequently leading to thermal runaway.
+  2. **Unbalanced Transformer Loading:** From the factory, **Transformer 1** carried Track 1, the 16 V AC accessory terminals, *and* the 12 V DC accessory terminals simultaneously, while **Transformer 2** carried only Track 2.
+  3. **Back-EMF Vulnerability:** Operating flywheel-equipped locomotives and slamming the throttle closed (or cutting power) turns the locomotive motor into a generator, risking reverse collector-emitter breakdown across the pass transistor.
+  4. **Unfiltered Collector Supply & Stress:** Without collector smoothing, the pass transistor switches hard at 120 Hz (every 8.33 ms) across the full ripple trough, increasing switching heat.
+  5. **Serviceability:** Riveted case construction and point-to-point soldered harnesses make disassembly and troubleshooting tedious.
+
+---
+
+## 2. Completed Modifications & Engineering Notes
+
+### Thermal & Output Stage Overhaul
+* **Pass Transistor Upgrade:** Replaced stock TO-220 Darlingtons with heavy-duty **MN2488** NPN power Darlington transistors (sourced from vintage Sony audio restoration stock), providing more than double the factory power-handling and SOA margin.
+* **External Relocated Heatsink:** Machined and relocated an external `> 1/8"` aluminum heatsink (plus additional cooling fin rows) to move heat outside the cramped enclosure. Drilled with a `3/32"` pilot bit and tapped **M3** for direct screw mounting.
+* **Insulated Hardware:** Hard-mounted transistors using **Sil-Pads**, insulating shoulder washers, and M3 machine screws (eliminating the weak factory spring clips).
+* **Transformer Repositioning:** Shifted both transformers slightly inside the chassis to maximize internal clearance for the relocated heatsink assembly and modular wiring.
+
+### Circuit Protection & DC Filtering
+* **Collector Smoothing (Model 34 Topology):** Added a **470 µF / 35 V (105°C, low-ESR/high-ripple)** Kemet electrolytic capacitor across the `+` and `-` terminals of each bridge rectifier. Placing the filter on the collector supply rail reduces pass-transistor switching heat while preserving authentic Autopulse slow-speed torque at the track output.
+* **Back-EMF Flyback Protection:** Installed a **UF4007** ultrafast recovery diode (`1000 V`, `1 A`, `75 ns`) across each pass transistor (**Anode to Emitter, banded Cathode to Collector**) to clamp inductive reverse-voltage spikes from flywheel locomotives.
+* **Pulse Resistor Upgrade:** Replaced aging 1/2 W carbon-comp Autopulse resistors with oversized **1 W–2 W flameproof metal-film 220 Ω** resistors.
+
+### Balanced Power Distribution & Serviceability
+* **Split Transformer Load:** Rewired the secondary distribution so both transformers share accessory loads equally (matching their identical breaker ratings):
+  * **Cab 1 (Transformer 1):** Throttle 1 (Track 1) + **16 V AC** accessory output.
+  * **Cab 2 (Transformer 2):** Throttle 2 (Track 2) + **12 V DC** accessory output + **Power-On LED** indicator.
+  * *Note: Both AC and DC accessory taps remain strictly isolated from the track common rail to prevent short circuits on common-rail layouts.*
+* **Modular Wiring & Fasteners:** Drilled out factory rivets and replaced them with machine screws/nuts. Wired sub-assemblies with quick-disconnect plugs and plug-and-play TO-220 transistor sockets so the front panel, transformers, and heatsink can be separated without desoldering.
+
+---
+
+## 3. Bill of Materials (BOM)
+
+| Qty | Component / Part | Specification / Rating | Circuit Location & Notes |
+| :-: | :--- | :--- | :--- |
+| **2** | **MN2488** NPN Darlington Transistor | High-power audio output Darlington (`TO-3P` / large-tab package) | Main series pass transistors (Cab 1 & Cab 2) |
+| **2** | **Kemet Electrolytic Capacitor** | `470 µF`, `35 V`, `105°C`, high-ripple | Across bridge rectifier `(+)` and `(-)` collector supply rails |
+| **2** | **UF4007 Ultrafast Diode** | `1000 V`, `1 A`, `75 ns` ultrafast recovery | Collector-Emitter flyback clamp (**Anode to E, Cathode to C**) |
+| **2** | **Metal-Film Resistor** | `220 Ω`, `1 W` to `2 W`, flameproof | 60 Hz Autopulse injection feed (replaces 1/2 W carbon comp) |
+| **1** | **LED + Current-Limiting Resistor** | Standard panel LED + series resistor | Power-On indicator wired to Cab 2 accessory supply |
+| **2** | **Sil-Pad Thermal Insulators** | Dielectric thermal pad + shoulder washers | Electrical isolation between MN2488 tabs and heatsink |
+| **1** | **Aluminum Heatsink Stock** | `> 1/8"` aluminum plate + auxiliary fin stock | External rear/side mount; drilled `3/32"` and tapped **M3** |
+| **2** | **TO-220 / 3-Pin Sockets** | Plug-and-play transistor sockets | Allows solderless pass-transistor removal/testing |
+| **Lot** | **Modular Wire-to-Board Plugs** | Multi-pin keyed connectors | Modularizes front panel, transformers, and bridge harnesses |
+| **Lot** | **M3 & Case Hardware** | M3 machine screws, nuts, lock washers | Replaces factory chassis rivets and transistor clips |
+| *(Ref)* | **GTE/Sylvania ESB60K1** *(Stock)* | Glass thermal circuit breaker | Factory secondary protection across bobbin tabs (retain if good) |
+| *(Ref)* | **1N5400** *(Stock)* | `3 A` silicon rectifier diodes (8 total) | Factory discrete full-wave bridges (verify under load; replace if leaky) |
+
+---
+
+## 4. Bench Verification Checklist
+
+Before closing the chassis or putting the unit into layout service:
+
+1. **Isolation Check:** Confirm `∞ Ω` (no continuity) between the chassis/external heatsink and both MN2488 collector tabs, AC mains hot/neutral, and all track/accessory terminals.
+2. **Accessory Isolation:** Verify no continuity between the **16 V AC** / **12 V DC** accessory posts and either **Track 1** or **Track 2** rails.
+3. **No-Load & Loaded Sweep:** Verify smooth DC voltage sweep from `0 V` up to full throttle on both cabs, confirming clean 60 Hz Autopulse modulation on an oscilloscope at low throttle settings.
+4. **Thermal Check:** Run a locomotive load on both cabs simultaneously for 15–20 minutes and verify the external heatsink warms evenly with minimal internal heat buildup.
