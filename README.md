@@ -33,8 +33,7 @@ Start of the info for building the TP5
 | **E–C Flyback Diode** | 2 | Diotec `UF4007` *(or onsemi `UF4007`)* | `637-UF4007` *(or `512-UF4007`)* | 1000 V, 1 A, 75 ns Ultrafast, DO-41 |
 | **Bridge Rectifier Diodes** *(if replacing)* | 8 | onsemi `1N5400G` | `863-1N5400G` | 50 V, 3 A, 200 A Surge, DO-201AD |
 | **Collector Bridge Capacitor** | 2 | Nichicon `UPW1V471MPD` *(or `UPW1H471MHD`)* | `647-UPW1V471MPD` *(or `647-UPW1H471MHD`)* | 470 µF, 35 V *(or 50 V)*, 105 °C, High-Ripple Low-ESR PW Series |
-| **60 Hz Pulse Resistor (Cab 2)** | 1 | Vishay Dale `CPF1220R00FKE36` | `71-CPF1220R00FKE36` | 220 Ω, 1 W, 1%, Flameproof Metal Film |
-| **60 Hz Pulse Resistor (Cab 1)** | 1 | Yageo `FMP200FTF52-330R` | `603-FMP200FTF52-330R` | 330 Ω, 2 W, 1%, Flameproof Metal Film |
+| **60 Hz Pulse Resistor (Cab 1&2)** | 2 | Vishay Dale `CPF1220R00FKE36` | `71-CPF1220R00FKE36` | 220 Ω, 1 W, 1%, Flameproof Metal Film |
 | **3-Pin TO-220 Plug Housing** | 2 | Molex `22-01-2037` | `538-22-01-2037` | Molex KK 254 (2695 Series), 3-pin, 2.54 mm |
 | **Female Crimp Contacts** *(3 per plug)* | 6 | Molex `08-50-0114` *(cut tape)* | `538-08-50-0114` | Molex KK 254 (2759 Series), 22–30 AWG |
 | **TO-220 Silicone Insulator Pad** | 2 | Laird `A15037103` | `739-A15037103` | Tgard 5000 Silicone Elastomer, TO-220 |
